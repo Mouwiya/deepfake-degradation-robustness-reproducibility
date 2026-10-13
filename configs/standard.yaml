@@ -1,0 +1,38 @@
+experiment:
+  name: standard
+  seed: 42
+  training_mode: standard
+
+data:
+  manifest: data/splits/ffpp_manifest.csv
+  train_split: train
+  val_split: val
+  test_split: test
+  train_compressions: [c23]
+  validation_compressions: [c23]
+  eval_compressions: [c23, c40]
+  input_size: 224
+
+model:
+  name: legacy_xception
+  pretrained: true
+  num_classes: 2
+
+training:
+  epochs: 15
+  batch_size: 16
+  optimizer: adamw
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  mixed_precision: true
+  num_workers: 4
+
+augmentation:
+  horizontal_flip_prob: 0.5
+  resolutions: [224]
+
+evaluation:
+  aggregation: mean
+  compressions: [c23, c40]
+  resolutions: [224, 160, 112]
+  primary_metric: roc_auc
