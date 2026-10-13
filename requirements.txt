@@ -1,0 +1,29 @@
+# Core scientific stack
+numpy
+pandas
+scipy
+scikit-learn
+
+# Video and image processing
+# Use the headless OpenCV build because this project does not require GUI windows.
+opencv-python-headless>=4.9,<5
+Pillow
+albumentations==2.0.8
+
+# Model utilities
+# PyTorch/torchvision are intentionally not listed here because the
+# development machine reuses an existing CUDA-enabled installation.
+timm==1.0.29
+
+# Configuration, progress, logging
+PyYAML
+tqdm
+tensorboard
+# Keep protobuf compatible with the machine's TensorFlow 2.19 installation.
+protobuf>=3.20.3,<6
+
+# Plotting and analysis
+matplotlib
+
+# Testing
+pytest
