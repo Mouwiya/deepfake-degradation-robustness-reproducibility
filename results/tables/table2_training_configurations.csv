@@ -1,0 +1,4 @@
+experiment,train_compressions,train_resolutions,model,epochs,batch_size,learning_rate,weight_decay
+Standard,c23,224,legacy_xception,15,16,0.0001,0.0001
+Compression-aware,"c23,c40",224,legacy_xception,15,16,0.0001,0.0001
+Compression+resolution-aware,"c23,c40","224,160,112",legacy_xception,15,16,0.0001,0.0001
