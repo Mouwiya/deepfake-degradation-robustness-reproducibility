@@ -1,40 +1,64 @@
-# Reproducibility Materials: Deepfake Detection under Video Degradation
+# Robust Deepfake Video Detection under Compression and Resolution Degradation
 
-Research materials for **Robust Deepfake Video Detection under Compression and Resolution Degradation** (Journal of Intelligent Media Computing manuscript).
+**Public code and aggregate-evidence companion** for the Journal of Intelligent Media Computing manuscript *Robust Deepfake Video Detection under Compression and Resolution Degradation*. This is a controlled experimental study, not a dataset release or a claim of universal deployment robustness.
 
-## Study scope
+## Research design
 
-A controlled comparison of three Xception (`timm legacy_xception`) training regimes:
+Three `timm legacy_xception` training regimes are compared on FaceForensics++ (FF++):
 
-- Standard: FF++ c23 training views at effective face resolution 224 pixels.
-- Compression-aware: paired FF++ c23/c40 training views.
-- Compression + resolution-aware: c23/c40 views and effective resolutions 224, 160 and 112 pixels.
+| Training regime | Training compression views | Effective face resolutions |
+| --- | --- | --- |
+| Standard | c23 | 224 |
+| Compression-aware | c23 and c40 | 224 |
+| Compression + resolution-aware | c23 and c40 | 224, 160, 112 |
 
-All three regimes use 57,597 logical training items, the same architecture and optimizer-step budget, and seeds 42, 123 and 2026. **The distribution and diversity of training views differ**; equal logical sample count does not mean equal training information.
+The regimes share **57,597 logical training anchors**, training hyperparameters, 15 epochs, and random seeds **42, 123, 2026**. The **diversity and distribution of image views differ**; equal anchors and optimizer-step budget do not imply equal training information. Inference uses video-level aggregation. The FF++ test subset has 700 videos (140 real and 560 manipulated); the independent Celeb-DF v2 test subset has 518 videos (178 real and 340 fake).
 
-The primary benchmark is FaceForensics++ (FF++); Celeb-DF v2 is used for external evaluation with native encodings and simulated effective-resolution changes.
+## Selected findings
 
-## Release status
+Mean FF++ video ROC-AUC across three seeds, as published in [Table 3](results/tables/table3_ffpp_main_results.csv):
 
-**Release in preparation.** This public repository is being assembled from a separately maintained research workspace. Code, configurations, access instructions and verified aggregate result files will be added only after checking that they are appropriate for public redistribution. Do not yet treat this repository as a self-contained replication package.
+| FF++ test condition | Standard | Compression-aware | Compression + resolution-aware |
+| --- | ---: | ---: | ---: |
+| c23, effective resolution 224 | **0.9903** | 0.9853 | 0.9834 |
+| c40, effective resolution 112 | 0.7370 | 0.9087 | **0.9432** |
 
-Reproduction of full training and video-level evaluation requires authorized acquisition of the original third-party datasets and suitable compute resources. Local model checkpoint binaries, extracted face crops, raw videos and per-video prediction records are **not** included. No dataset ownership is claimed.
+For c40 at effective resolution 112, the combined regime minus Standard yields a mean AUC difference of **+0.20618**, with a Bonferroni-adjusted test-video bootstrap interval of **[+0.15120, +0.26364]**, conditional on the nine retained checkpoints ([adjusted intervals](results/revision_2026/ffpp_multiplicity_v1/adjusted_intervals.csv)). The clean c23@224 contrast favors Standard; the analogous combined-minus-Standard difference is **−0.00690**, adjusted interval **[−0.01406, −0.00140]**.
 
-## Evidence and interpretation
+The H.264 CRF-32 condition was independently re-encoded using controlled crop geometry. Its mean video AUCs are approximately 0.9486 (Standard), 0.9515 (compression-aware), and 0.9517 (combined). Paired between-regime intervals include zero; these results **do not establish generalization to unseen codecs or natural low-resolution captures**. The held-out resolutions are simulated effective face resolutions, not independently sourced native low-resolution videos.
 
-The principal evaluated FF++ c40@112 contrast is a mean video-level ROC-AUC difference of approximately +0.2062 (combined minus Standard), conditional on the nine retained checkpoints. Supplementary analyses include held-out *simulated* effective resolutions, an independently re-encoded H.264 CRF-32 condition, and multiplicity-adjusted FF++ test-video bootstrap intervals. The CRF-32 between-regime differences are small and their paired intervals include zero. These observations do not establish robustness to all codecs or natural low-resolution captures.
+## Repository contents
 
-## Intended release contents
+| Location | Contents |
+| --- | --- |
+| [`configs/`](configs/) | Three controlled training configurations |
+| [`src/`](src/) | Dataset, Xception, preprocessing, metrics, reproducibility modules |
+| [`scripts/`](scripts/) and [`run_experiment.py`](run_experiment.py) | Preprocessing, training, evaluation, checks, bootstrap and revision analyses |
+| [`results/tables/`](results/tables/) | Five aggregate CSV tables corresponding to the manuscript's Tables 1–5 |
+| [`results/revision_2026/`](results/revision_2026/) | Aggregate-only multiplicity, held-out resolution, and CRF-32 analyses |
+| [Dataset access guide](docs/dataset_access.md) | Official provider links, authorizations, experimental dataset subsets |
+| [Environment setup guide](docs/environment_setup.md) | Observed Python/CUDA setup, installation caveats, smoke-test record |
 
-- `configs/`: training and evaluation configuration files
-- `src/`, `scripts/`, `tests/`: vetted implementation and checks
-- `docs/`: experimental protocol, authorized data-access guidance, reproduction limits
-- `results/`: verified *aggregate-only* result files and provenance information
+## Getting started
 
-## Availability
+1. Obtain authorized copies of FF++ and, for external evaluation, Celeb-DF v2 from their original providers. **See [Dataset Access](docs/dataset_access.md).**
+2. Review [Environment Setup](docs/environment_setup.md). PyTorch and torchvision must be installed separately; the development environment had a documented OpenCV package discrepancy.
+3. Set up local dataset paths and manifests for the scripts/configurations; inspect the CLI arguments before running any data processing or model training.
+4. From the repository root, check the code and environment with:
 
-This repository is a code-and-aggregate-evidence companion, not a redistribution of FaceForensics++ or Celeb-DF v2. Access to those datasets remains governed by their original providers. Model checkpoints and full local prediction data are not part of this public release.
+```cmd
+python -m pip check
+python scripts\check_pipeline.py
+```
+
+The development-machine smoke test on 2026-10-13 passed compilation, configuration checks, a CUDA Xception forward pass, and metric checks. This is **not** a completed independent installation or full end-to-end retraining validation.
+
+## Reproducibility boundaries
+
+The source datasets belong to third parties. **This repository does not redistribute** source videos, face crops, private manifests, private download credentials, checkpoint binaries, or per-video prediction records. Only aggregate result tables and statistical summaries are released. The public CSV summaries enable inspection of reported numbers but **do not independently permit rerunning prediction-level paired bootstrap analyses**, which require the withheld individual predictions. Full replication additionally requires authorized access to original videos, computing resources, and retraining/evaluation.
+
+The controlled conclusions are conditional on the evaluated datasets, simulated resolution manipulations, implemented preprocessing, and retained trained checkpoints. Results should not be interpreted as proven robustness across arbitrary capture pipelines or unseen codecs.
 
 ## Citation
 
-Please cite the original FaceForensics++ dataset paper (Rössler et al., 2019), Celeb-DF (Li et al., 2020), and the associated manuscript when a formal publication citation becomes available.
+Cite the original **FaceForensics++** dataset (Rössler et al., 2019), **Celeb-DF** dataset (Li et al., 2020), and this study when a definitive publication citation is available. Do not attribute ownership of either dataset to this repository.
