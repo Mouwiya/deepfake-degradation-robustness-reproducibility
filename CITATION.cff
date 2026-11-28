@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this research code or aggregate results, please cite the associated journal article and the original datasets."
+type: software
+title: "Robust Deepfake Video Detection under Compression and Resolution Degradation: Reproducibility Materials"
+authors:
+  - family-names: "Al-Qaisieh"
+    given-names: "Mouwiya S. A."
+repository-code: "https://github.com/Mouwiya/deepfake-degradation-robustness-reproducibility"
+version: "1.0.0-reproducibility"
+date-released: "2026-10-13"
+abstract: >-
+  Experimental code, training configurations, reproducibility documentation,
+  and aggregate findings associated with the accepted Journal of Intelligent
+  Media Computing study. Third-party datasets, face crops, private manifests,
+  trained model checkpoints, and individual-video predictions are not included.
+references:
+  - type: article
+    title: "Robust Deepfake Video Detection under Compression and Resolution Degradation"
+    authors:
+      - family-names: "Al-Qaisieh"
+        given-names: "Mouwiya S. A."
+    year: 2026
+    journal: "Journal of Intelligent Media Computing"
