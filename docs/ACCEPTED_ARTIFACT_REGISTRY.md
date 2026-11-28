@@ -10,7 +10,7 @@ The public source repository intentionally excludes manuscripts, reviewer corres
 |---|---|---|---|
 | Table 1 | Dataset statistics | `results/tables/table1_dataset_statistics.csv` | SHA-equivalent to private research copy |
 | Table 2 | Training configurations | `results/tables/table2_training_configurations.csv` | SHA-equivalent |
-| Table 3 | FF++ main retrieval? No: **video-level deepfake detection** across six compression/resolution conditions | `results/tables/table3_ffpp_main_results.csv` | SHA-equivalent |
+| Table 3 | FF++ video-level deepfake detection across six compression/resolution conditions | `results/tables/table3_ffpp_main_results.csv` | SHA-equivalent |
 | Table 4 | Manipulation-specific results | `results/tables/table4_manipulation_results.csv` | SHA-equivalent |
 | Table 5 | Celeb-DF v2 external evaluation | `results/tables/table5_celebdf_external_validation.csv` | SHA-equivalent |
 | Figure 1 | Experimental pipeline | Final accepted image **not identified** | Private archive has `paper/figures/figure1_pipeline.png` and a second export under `results/figures/`; inspect before release |
