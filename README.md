@@ -73,6 +73,10 @@ The following materials are available on the journal-release branch. Main and su
 
 **Version note:** The manuscript cites `v1.0.0-reproducibility`, which is the initial October 2026 release snapshot. The journal-release additions above are not part of that historical tag until a separately versioned release is created. The original tag is retained unchanged.
 
+## Licence
+
+The original research software and accompanying code documentation in this repository are released under the [MIT License](LICENSE), except where a file indicates a different licence or attribution obligation. Third-party software and model assets retain their own licences. **FaceForensics++ and Celeb-DF v2 source videos, derived face crops, dataset manifests, access credentials and other third-party material are not licensed or redistributed by this repository.** The journal article and externally published figures may be subject to separate publisher rights; this code licence does not override them.
+
 ## Citation
 
 Cite the original **FaceForensics++** dataset (Rössler et al., 2019), **Celeb-DF** dataset (Li et al., 2020), and this study when a definitive publication citation is available. Do not attribute ownership of either dataset to this repository.
