@@ -59,6 +59,20 @@ The source datasets belong to third parties. **This repository does not redistri
 
 The controlled conclusions are conditional on the evaluated datasets, simulated resolution manipulations, implemented preprocessing, and retained trained checkpoints. Results should not be interpreted as proven robustness across arbitrary capture pipelines or unseen codecs.
 
+
+## Accepted-manuscript figure and supplementary table index
+
+The following materials are available on the journal-release branch. Main and supplementary numeric table contents were reviewed against the supplied final revised manuscript; the export images still require final pixel-level identity review against the embedded manuscript artwork.
+
+- Main figures: [Figures 1–3](results/figures/) (experimental pipeline, resolution sensitivity, paired AUC differences).
+- Supplementary figures: [Figures S1–S6](results/supplementary_figures/) (score distributions, reliability, crop dimensions, manipulation-specific robustness, held-out resolutions, CRF-32).
+- Supplementary Tables S1–S3: [formatted image exports](results/supplementary_tables/).
+- Supplementary Table S4: [Panel A, held-out resolutions](results/supplementary_tables/table_S4_panel_A_heldout_resolution.csv) and [Panel B, H.264 CRF-32](results/supplementary_tables/table_S4_panel_B_crf32.csv).
+- Supplementary Table S5: [prediction bias, class imbalance and operating-point metrics](results/supplementary_tables/table_S5_prediction_bias.csv).
+- [Accepted-artifact registry](docs/ACCEPTED_ARTIFACT_REGISTRY.md) identifies evidence provenance and which figure-generating scripts require excluded individual predictions.
+
+**Version note:** The manuscript cites `v1.0.0-reproducibility`, which is the initial October 2026 release snapshot. The journal-release additions above are not part of that historical tag until a separately versioned release is created. The original tag is retained unchanged.
+
 ## Citation
 
 Cite the original **FaceForensics++** dataset (Rössler et al., 2019), **Celeb-DF** dataset (Li et al., 2020), and this study when a definitive publication citation is available. Do not attribute ownership of either dataset to this repository.
