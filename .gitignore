@@ -24,3 +24,28 @@ results/logs/
 # Local machine files
 .DS_Store
 Thumbs.db
+
+# Private research and submission working materials (never release)
+paper/submissions/
+manuscript_drafts/
+reviewer_responses/
+reviewer_reports/
+editorial_correspondence/
+ai_detection_reports/
+*.docx
+*.doc
+*.ipynb_checkpoints/
+*.key
+*.pem
+*.p12
+credentials.json
+secrets.json
+
+# Per-video/per-frame predictions and local run provenance
+results/summaries/
+results/per_video/
+results/per_frame/
+results/checkpoints/
+data/faces/
+data/videos/
+data/cache/
