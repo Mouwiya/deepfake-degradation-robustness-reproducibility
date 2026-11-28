@@ -33,7 +33,7 @@ REFERENCE = {
 
 def dhash(path: Path) -> int:
     with Image.open(path) as raw:
-        img = ImageOps.exif_transpose(raw).convert("L").resize((9, 8), Image.Resampling.LANCZOS)
+        img = ImageOps.exif_transpose(raw).convert("L").resize((9, 8), Image.Resampling.BICUBIC)
         pixels = list(img.getdata())
     h = 0
     for y in range(8):
