@@ -6,8 +6,6 @@ authors:
   - family-names: "Al-Qaisieh"
     given-names: "Mouwiya S. A."
 repository-code: "https://github.com/Mouwiya/deepfake-degradation-robustness-reproducibility"
-version: "1.0.0-reproducibility"
-date-released: "2026-10-13"
 abstract: >-
   Experimental code, training configurations, reproducibility documentation,
   and aggregate findings associated with the accepted Journal of Intelligent
