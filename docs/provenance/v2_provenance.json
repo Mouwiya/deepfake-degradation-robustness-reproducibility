@@ -1,0 +1,35 @@
+{
+  "snapshot_time_utc": "2026-10-12T20:06:38.651420+00:00",
+  "snapshot_git_commit": "3c5a7c3fc59f8b40858c6a3f9e7086c6dd085ca0",
+  "historical_training_commit": "not_recorded_in_this_snapshot",
+  "qualification": "Hashes identify local files at audit time; do not establish the git state, software versions or hardware used during original training.",
+  "hardware_at_audit": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows-11-10.0.26200-SP0"
+  },
+  "software_at_audit": {
+    "python": "3.12.8",
+    "torch": "2.5.1+cu121",
+    "cuda_runtime": "12.1",
+    "timm": "1.0.29",
+    "opencv": "5.0.0",
+    "scikit_learn": "1.8.0"
+  },
+  "artifact_sha256": {
+    "manifest_ffpp": "608ff456ed38d59e90a285f20b0d847d6dd882ca6d505f7a7d46be0fe0d44ed9",
+    "manifest_celebdf": "ef3d5856a68e984a3b445ddc97c700d4fbc523e05a4315915af1bf558654782f",
+    "config_standard": "e37cb40cf8cbd73cde57bd91229e61381b99302d2f288cb53937a49116ad29c4",
+    "config_compression_aware": "cbf1b24e695016412f481904689fdb2796de76df46d9e47c65e499eaf933cbb2",
+    "config_compression_resolution_aware": "61543bfb5ad04af8417380ccf9df8d885050abe236479b3d7b90dc168b204cc5",
+    "checkpoint_standard_seed_42": "b9a023c4b2e5d00e95aff3837bbe38f9b1069e0ec86936744e993a5a4299de6b",
+    "checkpoint_standard_seed_123": "c839e61556247011fbe0092ca10db8aad42fa91f9082901432b79654670bb947",
+    "checkpoint_standard_seed_2026": "c5a98e4742239e4eb711381e8045b076fd5fb7038e821ce32b84cd5cc587a677",
+    "checkpoint_compression_aware_seed_42": "839d0a6ef00acbef557d6c855d6dc332067d2fc579e846ac7e7bbf11e7478afb",
+    "checkpoint_compression_aware_seed_123": "8908faff7634463e1ac98aab6538f118a661ddd72f90c90fd429a46e761a921e",
+    "checkpoint_compression_aware_seed_2026": "0ec936c2898373c8695676bf6b4621cc6238609d98e6fe3c9bf8628dce5e2dc3",
+    "checkpoint_compression_resolution_aware_seed_42": "e8c187e821bcdba3b60b27b0c8f22a972360a7815e197ab52300f8246306f423",
+    "checkpoint_compression_resolution_aware_seed_123": "8121ffb8c61664fa29d0e3cc075e9008ef16102483a04ddb83c42ddd096d08ce",
+    "checkpoint_compression_resolution_aware_seed_2026": "2d6e84c7d2ae939f8830162316ad2e9fa37a61644890f0978bd9b45eaed4399f"
+  },
+  "artifact_scope": "Hash-only; 9 local checkpoint binaries, 2 manifests, 3 configuration files. No private file contents, video identities or absolute paths."
+}
