@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "resamples": 10000,
+  "alpha": 0.05,
+  "comparison_family_size": 12,
+  "adjusted_quantiles": [
+    0.0020833333333333333,
+    0.9979166666666667
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "methodology": "Paired video-label-stratified percentile bootstrap; conditional on nine frozen models",
+  "limitations": "Post-review exploratory multiplicity sensitivity; Bonferroni percentile intervals have approximate coverage and do not quantify retraining uncertainty"
+}

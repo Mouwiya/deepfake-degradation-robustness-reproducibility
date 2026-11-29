@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "bootstrap_replicates": 2000,
+  "identities": 700,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "regimes": [
+    "standard",
+    "compression_aware",
+    "compression_resolution_aware"
+  ],
+  "caveat": "Stratified video bootstrap conditional on 3 fixed checkpoints; does not quantify training-seed uncertainty or adjust for multiple tests."
+}

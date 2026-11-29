@@ -1,0 +1,4 @@
+Regime,Reference c23,CRF-32,CRF-32 − Standard [95% CI]
+Standard,0.99047,0.94857,Reference regime
+Compression-Aware,0.98633,0.95151,"+0.00295 [−0.01035, 0.01585]"
+Comp.+res.-aware,0.98567,0.95174,"+0.00317 [−0.00984, 0.01549]"
