@@ -1,15 +1,16 @@
 # Robust Deepfake Video Detection under Compression and Resolution Degradation
 
-**Public code and aggregate-evidence companion** for the paper *Robust Deepfake Video Detection under Compression and Resolution Degradation*, accepted in the [Journal of Intelligent Media Computing (JIMC)](https://jimc.upm.edu.my/), Volume 1, Issue 2 (2026). This is a controlled experimental study, not a dataset release or a claim of universal deployment robustness.
+**Public code and aggregate-evidence companion** for the paper *Robust Deepfake Video Detection under Compression and Resolution Degradation*, published in the [Journal of Intelligent Media Computing (JIMC)](https://jimc.upm.edu.my/), Volume 1, Issue 2 (2026). This is a controlled experimental study, not a dataset release or a claim of universal deployment robustness.
 
-**Journal:** [Journal of Intelligent Media Computing](https://jimc.upm.edu.my/) · **Article DOI (author proof):** [10.47836/jimc.1.2.02](https://doi.org/10.47836/jimc.1.2.02) · **Manuscript:** JIMC-0031-2026
+**Journal:** [Journal of Intelligent Media Computing](https://jimc.upm.edu.my/) · **Published article DOI:** [10.47836/jimc.1.2.02](https://doi.org/10.47836/jimc.1.2.02) · **Manuscript:** JIMC-0031-2026
 
 ## Author and publication information
 
 **Author and corresponding author:** **Mouwiya S. A. Al-Qaisieh**  
-**Affiliation (as printed in the JIMC author proof):** Abdul Aziz Al Ghurair School of Advanced Computing (ASAC), Luminus Technical University College (LTUC), Amman, Jordan  
+**Affiliation:** Abdul Aziz Al Ghurair School of Advanced Computing (ASAC), Luminus Technical University College (LTUC), Amman, Jordan  
 **Academic contact:** [mo.alqaisieh@ltuc.edu.jo](mailto:mo.alqaisieh@ltuc.edu.jo)  
-**GitHub:** [Mouwiya](https://github.com/Mouwiya)
+**GitHub:** [Mouwiya](https://github.com/Mouwiya)  
+**ORCID:** [0009-0005-2682-4491](https://orcid.org/0009-0005-2682-4491)
 
 The author works in artificial intelligence, machine learning and computer vision, including robustness and evaluation of deep-learning systems. This repository represents the author's reproducibility materials for the research article, not an official JIMC journal repository.
 
@@ -20,17 +21,19 @@ The author works in artificial intelligence, machine learning and computer visio
 | Journal | [Journal of Intelligent Media Computing (JIMC)](https://jimc.upm.edu.my/) |
 | Publisher | UPM Press, Universiti Putra Malaysia |
 | Volume / issue | **1(2), 2026** |
-| Pages (author proof) | **233–279** |
-| DOI (author proof) | [10.47836/jimc.1.2.02](https://doi.org/10.47836/jimc.1.2.02) |
-| Manuscript ID | **JIMC-0031-2026** (accepted revision **R2**) |
-| Acceptance date | **28 November 2026** |
-| Publication status | Accepted; final production/publication metadata subject to journal confirmation |
+| Pages | **233–279** |
+| DOI | [10.47836/jimc.1.2.02](https://doi.org/10.47836/jimc.1.2.02) |
+| Manuscript ID | **JIMC-0031-2026** |
+| Received | **24 September 2026** |
+| Accepted | **28 November 2026** |
+| Published | **30 November 2026** (Crossref / ORCID record) |
+| Publication status | **Published**; journal notification received 1 December 2026 |
 | Journal website | [jimc.upm.edu.my](https://jimc.upm.edu.my/) |
 | Code licence | [MIT](LICENSE) for the original research software, subject to third-party rights |
 
-**Suggested article citation (provisional, from author proof):** Al-Qaisieh, M. S. A. (2026). Robust deepfake video detection under compression and resolution degradation. *Journal of Intelligent Media Computing, 1*(2), 233–279. https://doi.org/10.47836/jimc.1.2.02
+**Article citation:** Al-Qaisieh, M. S. A. (2026). Robust deepfake video detection under compression and resolution degradation. *Journal of Intelligent Media Computing, 1*(2), 233–279. https://doi.org/10.47836/jimc.1.2.02
 
-*Bibliographic details above reflect the author proof; confirm against the journal's final published version before treating them as definitive. Original datasets, faces and third-party materials are not owned or distributed by the author.*
+*Publication date follows the Crossref record imported into ORCID (30 November 2026); the journal's notification is dated 1 December 2026. Original datasets, faces and third-party materials are not owned or distributed by the author.*
 
 ## Research design
 
@@ -90,9 +93,9 @@ The source datasets belong to third parties. **This repository does not redistri
 The controlled conclusions are conditional on the evaluated datasets, simulated resolution manipulations, implemented preprocessing, and retained trained checkpoints. Results should not be interpreted as proven robustness across arbitrary capture pipelines or unseen codecs.
 
 
-## Accepted-manuscript figure and supplementary table index
+## Article figures and supplementary tables
 
-The following materials are included on `main`. Supplementary numerical tables were reviewed against the accepted V14 manuscript. Figure 1 has been confirmed identical to the V14 embedded image locally; other figure exports passed perceptual-similarity screening rather than pixel-identity certification.
+The following materials are included on `main`. Supplementary numerical tables and figure exports accompany the publication. The original journal article is the authoritative source for final typeset artwork.
 
 - Main figures: [Figures 1–3](results/figures/) (experimental pipeline, resolution sensitivity, paired AUC differences).
 - Supplementary figures: [Figures S1–S6](results/supplementary_figures/) (score distributions, reliability, crop dimensions, manipulation-specific robustness, held-out resolutions, CRF-32).
@@ -109,4 +112,4 @@ The original research software and accompanying code documentation in this repos
 
 ## Citation
 
-When using this study, cite the article using the provisional citation above (and verify the final production metadata after publication). GitHub citation metadata is provided in [CITATION.cff](CITATION.cff). Also cite the original **FaceForensics++** dataset (Rössler et al., 2019) and **Celeb-DF** dataset (Li et al., 2020). Do not attribute ownership of either dataset to this repository.
+When using this study, cite the published article using the citation above. GitHub citation metadata is provided in [CITATION.cff](CITATION.cff). Also cite the original **FaceForensics++** dataset (Rössler et al., 2019) and **Celeb-DF** dataset (Li et al., 2020). Do not attribute ownership of either dataset to this repository.
